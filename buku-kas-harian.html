@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<!-- saved from url=(0053)file:///C:/Users/liemh/Downloads/buku-kas-harian.html -->
+<html lang="id"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Buku Kas Harian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link href="./buku-kas-harian_files/css2" rel="stylesheet">
+<style>
+  :root{
+    --ink:#20241F;
+    --paper:#FBF6EC;
+    --paper-dim:#F3EDDD;
+    --forest:#1F3D2B;
+    --forest-light:#2F5940;
+    --gold:#B4881E;
+    --gold-light:#E4C766;
+    --line:#D8CFB8;
+    --danger:#A6402F;
+    --danger-bg:#F4E3DD;
+    font-size:18px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Plus Jakarta Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  .wrap{
+    max-width:560px;
+    margin:0 auto;
+    padding:0 0 60px 0;
+    position:relative;
+  }
+
+  /* Stitched ledger binding on the left */
+  .binding{
+    position:fixed;
+    left:0; top:0; bottom:0;
+    width:16px;
+    background:linear-gradient(180deg, var(--forest), var(--forest-light));
+    background-image:
+      repeating-linear-gradient(180deg, transparent 0 18px, rgba(255,255,255,0.25) 18px 20px),
+      linear-gradient(180deg, var(--forest), var(--forest-light));
+    z-index:5;
+  }
+  @media (min-width:600px){ .binding{display:block;} }
+  @media (max-width:599px){ .binding{display:none;} }
+
+  header{
+    background:var(--forest);
+    color:var(--paper);
+    padding:28px 24px 22px 24px;
+    border-bottom:4px solid var(--gold);
+  }
+  header h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.9rem;
+    margin:0 0 4px 0;
+    letter-spacing:0.2px;
+  }
+  header .tanggal{
+    font-size:0.95rem;
+    opacity:0.85;
+    font-weight:500;
+  }
+
+  main{ padding:20px 20px 0 20px; }
+
+  .pos-switcher{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .pos-tab{
+    border:2px solid var(--line);
+    background:white;
+    border-radius:14px;
+    padding:14px 10px;
+    text-align:center;
+    cursor:pointer;
+    font-weight:700;
+    font-size:0.95rem;
+    color:var(--ink);
+    transition:all 0.12s;
+    user-select:none;
+  }
+  .pos-tab .ikon{ font-size:1.5rem; display:block; margin-bottom:2px; }
+  .pos-tab.aktif{
+    border-color:var(--gold);
+    background:var(--forest);
+    color:white;
+  }
+
+  .gabungan-info{
+    text-align:center;
+    font-size:0.82rem;
+    color:#8A8271;
+    margin:-8px 0 20px 0;
+    font-weight:600;
+  }
+
+  .pos-grid-form{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+  .pos-opsi-form{
+    border:2px solid var(--line);
+    background:var(--paper);
+    border-radius:12px;
+    padding:12px 8px;
+    text-align:center;
+    cursor:pointer;
+    font-size:0.88rem;
+    font-weight:700;
+    color:var(--ink);
+    transition:all 0.12s;
+    user-select:none;
+  }
+  .pos-opsi-form .ikon{ font-size:1.3rem; display:block; margin-bottom:3px; }
+  .pos-opsi-form.aktif{
+    border-color:var(--forest);
+    background:var(--forest);
+    color:white;
+  }
+
+  .kartu-ringkasan{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-bottom:24px;
+  }
+  .ringkasan{
+    background:white;
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:16px;
+  }
+  .ringkasan .label{
+    font-size:0.8rem;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    font-weight:700;
+    color:var(--forest-light);
+    margin-bottom:6px;
+  }
+  .ringkasan .angka{
+    font-family:'Fraunces', serif;
+    font-size:1.45rem;
+    font-weight:600;
+    color:var(--ink);
+    line-height:1.15;
+    word-break:break-word;
+  }
+
+  section.panel{
+    background:white;
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:20px;
+    margin-bottom:20px;
+  }
+  section.panel h2{
+    font-family:'Fraunces', serif;
+    font-size:1.2rem;
+    font-weight:600;
+    margin:0 0 16px 0;
+    color:var(--forest);
+  }
+
+  label{
+    display:block;
+    font-size:0.85rem;
+    font-weight:700;
+    color:var(--forest-light);
+    margin-bottom:6px;
+  }
+  .field{ margin-bottom:16px; }
+
+  .input-rp{
+    display:flex;
+    align-items:center;
+    border:2px solid var(--line);
+    border-radius:12px;
+    padding:0 14px;
+    background:var(--paper);
+    transition:border-color 0.15s;
+  }
+  .input-rp:focus-within{ border-color:var(--gold); }
+  .input-rp span{ font-weight:700; color:var(--forest); margin-right:6px; font-size:1.1rem; }
+  .input-rp input{
+    border:none;
+    background:transparent;
+    outline:none;
+    font-size:1.35rem;
+    font-weight:700;
+    padding:14px 0;
+    width:100%;
+    color:var(--ink);
+    font-family:'Plus Jakarta Sans', sans-serif;
+  }
+
+  input[type="text"], input[type="date"]{
+    width:100%;
+    border:2px solid var(--line);
+    border-radius:12px;
+    padding:13px 14px;
+    font-size:1rem;
+    background:var(--paper);
+    outline:none;
+    color:var(--ink);
+    font-family:'Plus Jakarta Sans', sans-serif;
+    transition:border-color 0.15s;
+  }
+  input[type="text"]:focus, input[type="date"]:focus{ border-color:var(--gold); }
+
+  .kategori-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:8px;
+  }
+  .kategori-opsi{
+    border:2px solid var(--line);
+    background:var(--paper);
+    border-radius:12px;
+    padding:10px 4px;
+    text-align:center;
+    cursor:pointer;
+    font-size:0.78rem;
+    font-weight:600;
+    color:var(--ink);
+    transition:all 0.12s;
+    user-select:none;
+  }
+  .kategori-opsi .ikon{ font-size:1.4rem; display:block; margin-bottom:4px; }
+  .kategori-opsi.aktif{
+    border-color:var(--forest);
+    background:var(--forest);
+    color:white;
+  }
+
+  .btn-simpan{
+    width:100%;
+    background:var(--gold);
+    color:var(--forest);
+    border:none;
+    border-radius:12px;
+    padding:16px;
+    font-size:1.05rem;
+    font-weight:800;
+    cursor:pointer;
+    margin-top:4px;
+    transition:background 0.15s, transform 0.1s;
+    font-family:'Plus Jakarta Sans', sans-serif;
+  }
+  .btn-simpan:hover{ background:var(--gold-light); }
+  .btn-simpan:active{ transform:scale(0.98); }
+  .btn-simpan:disabled{ opacity:0.5; cursor:not-allowed; }
+
+  .toast{
+    position:fixed;
+    bottom:24px;
+    left:50%;
+    transform:translateX(-50%) translateY(20px);
+    background:var(--forest);
+    color:var(--paper);
+    padding:12px 22px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:0.9rem;
+    opacity:0;
+    pointer-events:none;
+    transition:all 0.25s ease;
+    z-index:50;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+  }
+  .toast.tampil{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+  }
+
+  /* Riwayat / ledger list */
+  .grup-tanggal{ margin-bottom:22px; }
+  .grup-tanggal:last-child{ margin-bottom:0; }
+  .grup-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    border-bottom:2px solid var(--forest);
+    padding-bottom:6px;
+    margin-bottom:10px;
+  }
+  .grup-header .tgl{
+    font-weight:700;
+    font-size:0.85rem;
+    color:var(--forest);
+    text-transform:capitalize;
+  }
+  .grup-header .subtotal{
+    font-size:0.85rem;
+    font-weight:700;
+    color:var(--forest-light);
+  }
+
+  .baris{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .baris:last-child{ border-bottom:none; }
+  .baris .ikon-kat{
+    font-size:1.3rem;
+    width:36px; height:36px;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--paper-dim);
+    border-radius:10px;
+    flex-shrink:0;
+  }
+  .baris .info{ flex:1; min-width:0; }
+  .baris .info .kat{ font-weight:700; font-size:0.92rem; }
+  .baris .info .cat{ font-size:0.8rem; color:#7A7263; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .baris .jumlah{
+    font-weight:700;
+    font-size:0.95rem;
+    white-space:nowrap;
+    color:var(--ink);
+  }
+  .baris .btn-hapus{
+    background:none;
+    border:none;
+    cursor:pointer;
+    font-size:1.1rem;
+    color:#9A9080;
+    padding:4px 6px;
+    flex-shrink:0;
+  }
+  .baris .btn-hapus:hover{ color:var(--danger); }
+
+  .konfirmasi-hapus{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 0;
+    font-size:0.85rem;
+  }
+  .konfirmasi-hapus span{ flex:1; font-weight:600; color:var(--danger); }
+  .konfirmasi-hapus button{
+    border:none;
+    border-radius:8px;
+    padding:7px 12px;
+    font-weight:700;
+    font-size:0.8rem;
+    cursor:pointer;
+  }
+  .btn-ya{ background:var(--danger); color:white; }
+  .btn-batal{ background:var(--paper-dim); color:var(--ink); }
+
+  .kosong{
+    text-align:center;
+    padding:30px 10px;
+    color:#8A8271;
+  }
+  .kosong .emoji{ font-size:2.4rem; display:block; margin-bottom:10px; }
+  .kosong p{ margin:0; font-size:0.95rem; line-height:1.5; }
+
+  .rincian-kat{ }
+  .rincian-baris{ margin-bottom:12px; }
+  .rincian-baris:last-child{ margin-bottom:0; }
+  .rincian-atas{
+    display:flex;
+    justify-content:space-between;
+    font-size:0.85rem;
+    margin-bottom:5px;
+  }
+  .rincian-atas .nama{ font-weight:600; }
+  .rincian-atas .nilai{ font-weight:700; color:var(--forest); }
+  .rincian-bar-bg{
+    background:var(--paper-dim);
+    border-radius:6px;
+    height:8px;
+    overflow:hidden;
+  }
+  .rincian-bar{
+    background:var(--gold);
+    height:100%;
+    border-radius:6px;
+    transition:width 0.4s ease;
+  }
+
+  .memuat{ text-align:center; padding:40px 10px; color:#8A8271; font-size:0.9rem; }
+
+  ::selection{ background:var(--gold-light); }
+
+  @media (max-width:380px){
+    .kategori-grid{ grid-template-columns:repeat(3,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="binding"></div>
+
+<div class="wrap">
+  <header>
+    <h1>📒 Buku Kas Harian</h1>
+    <div class="tanggal" id="tanggalHariIni">Jumat, 3 Juli 2026</div>
+  </header>
+
+  <main>
+    <div class="pos-switcher" id="posSwitcher"><div class="pos-tab aktif"><span class="ikon">🏠</span>Rumah</div><div class="pos-tab"><span class="ikon">🏢</span>Kantor</div></div>
+    <div class="gabungan-info" id="gabunganInfo">Gabungan Rumah + Kantor bulan ini: Rp&nbsp;0</div>
+
+    <div class="kartu-ringkasan">
+      <div class="ringkasan">
+        <div class="label">Hari Ini</div>
+        <div class="angka" id="totalHariIni">Rp&nbsp;0</div>
+      </div>
+      <div class="ringkasan">
+        <div class="label">Bulan Ini</div>
+        <div class="angka" id="totalBulanIni">Rp&nbsp;0</div>
+      </div>
+    </div>
+
+    <section class="panel">
+      <h2>Catat Pengeluaran Baru</h2>
+      <div class="field">
+        <label>Pos Pengeluaran</label>
+        <div class="pos-grid-form" id="posFormGrid"><div class="pos-opsi-form aktif"><span class="ikon">🏠</span>Rumah</div><div class="pos-opsi-form"><span class="ikon">🏢</span>Kantor</div></div>
+      </div>
+      <div class="field">
+        <label for="jumlahInput">Jumlah</label>
+        <div class="input-rp">
+          <span>Rp</span>
+          <input type="text" inputmode="numeric" id="jumlahInput" placeholder="0">
+        </div>
+      </div>
+      <div class="field">
+        <label>Kategori</label>
+        <div class="kategori-grid" id="kategoriGrid"><div class="kategori-opsi"><span class="ikon">🍽️</span>Makan</div><div class="kategori-opsi"><span class="ikon">🚗</span>Transport</div><div class="kategori-opsi"><span class="ikon">🛍️</span>Belanja</div><div class="kategori-opsi"><span class="ikon">📄</span>Tagihan</div><div class="kategori-opsi"><span class="ikon">💊</span>Kesehatan</div><div class="kategori-opsi"><span class="ikon">🎬</span>Hiburan</div><div class="kategori-opsi"><span class="ikon">📚</span>Pendidikan</div><div class="kategori-opsi"><span class="ikon">📌</span>Lainnya</div></div>
+      </div>
+      <div class="field">
+        <label for="catatanInput">Catatan (opsional)</label>
+        <input type="text" id="catatanInput" placeholder="Contoh: makan siang di warteg">
+      </div>
+      <div class="field" style="margin-bottom:6px;">
+        <label for="tanggalInput">Tanggal</label>
+        <input type="date" id="tanggalInput">
+      </div>
+      <button class="btn-simpan" id="btnSimpan">+ Catat Pengeluaran</button>
+    </section>
+
+    <section class="panel" id="panelRincian" style="display:none;">
+      <h2>Rincian Bulan Ini</h2>
+      <div class="rincian-kat" id="rincianKategori"></div>
+    </section>
+
+    <section class="panel">
+      <h2 id="judulRiwayat">Riwayat Pengeluaran Rumah</h2>
+      <div id="riwayat">
+      <div class="kosong">
+        <span class="emoji">🧾</span>
+        <p>Belum ada catatan pengeluaran untuk pos Rumah.<br>Mulai catat pengeluaran pertamamu di atas ya.</p>
+      </div></div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const KATEGORI = [
+  {id:'makan', nama:'Makan', ikon:'🍽️'},
+  {id:'transport', nama:'Transport', ikon:'🚗'},
+  {id:'belanja', nama:'Belanja', ikon:'🛍️'},
+  {id:'tagihan', nama:'Tagihan', ikon:'📄'},
+  {id:'kesehatan', nama:'Kesehatan', ikon:'💊'},
+  {id:'hiburan', nama:'Hiburan', ikon:'🎬'},
+  {id:'pendidikan', nama:'Pendidikan', ikon:'📚'},
+  {id:'lainnya', nama:'Lainnya', ikon:'📌'},
+];
+
+const POS = [
+  {id:'rumah', nama:'Rumah', ikon:'🏠'},
+  {id:'kantor', nama:'Kantor', ikon:'🏢'},
+];
+
+let daftarPengeluaran = [];
+let kategoriTerpilih = null;
+let posAktif = 'rumah';
+let posTerpilihForm = 'rumah';
+
+const fmtRupiah = (n) => new Intl.NumberFormat('id-ID', {style:'currency', currency:'IDR', maximumFractionDigits:0}).format(n);
+const fmtAngka = (n) => new Intl.NumberFormat('id-ID').format(n);
+const todayStr = () => {
+  const d = new Date();
+  const off = d.getTimezoneOffset();
+  return new Date(d.getTime() - off*60000).toISOString().slice(0,10);
+};
+const fmtTanggalPanjang = (iso) => {
+  const d = new Date(iso + 'T00:00:00');
+  return new Intl.DateTimeFormat('id-ID', {weekday:'long', day:'numeric', month:'long', year:'numeric'}).format(d);
+};
+
+function tampilkanToast(pesan){
+  const t = document.getElementById('toast');
+  t.textContent = pesan;
+  t.classList.add('tampil');
+  setTimeout(()=> t.classList.remove('tampil'), 2200);
+}
+
+async function muatData(){
+  try{
+    const hasil = await window.storage.get('pengeluaran', false);
+    daftarPengeluaran = hasil ? JSON.parse(hasil.value) : [];
+  }catch(e){
+    daftarPengeluaran = [];
+  }
+}
+
+async function simpanData(){
+  try{
+    await window.storage.set('pengeluaran', JSON.stringify(daftarPengeluaran), false);
+    return true;
+  }catch(e){
+    tampilkanToast('Gagal menyimpan, coba lagi.');
+    return false;
+  }
+}
+
+function renderKategoriGrid(){
+  const grid = document.getElementById('kategoriGrid');
+  grid.innerHTML = '';
+  KATEGORI.forEach(k=>{
+    const el = document.createElement('div');
+    el.className = 'kategori-opsi' + (kategoriTerpilih===k.id ? ' aktif' : '');
+    el.innerHTML = `<span class="ikon">${k.ikon}</span>${k.nama}`;
+    el.addEventListener('click', ()=>{
+      kategoriTerpilih = k.id;
+      renderKategoriGrid();
+    });
+    grid.appendChild(el);
+  });
+}
+
+function kategoriInfo(id){
+  return KATEGORI.find(k=>k.id===id) || KATEGORI[KATEGORI.length-1];
+}
+
+function posInfo(id){
+  return POS.find(p=>p.id===id) || POS[0];
+}
+
+function renderPosSwitcher(){
+  const wrap = document.getElementById('posSwitcher');
+  wrap.innerHTML = '';
+  POS.forEach(p=>{
+    const el = document.createElement('div');
+    el.className = 'pos-tab' + (posAktif===p.id ? ' aktif' : '');
+    el.innerHTML = `<span class="ikon">${p.ikon}</span>${p.nama}`;
+    el.addEventListener('click', ()=>{
+      posAktif = p.id;
+      renderPosSwitcher();
+      renderSemua();
+    });
+    wrap.appendChild(el);
+  });
+}
+
+function renderPosFormGrid(){
+  const wrap = document.getElementById('posFormGrid');
+  wrap.innerHTML = '';
+  POS.forEach(p=>{
+    const el = document.createElement('div');
+    el.className = 'pos-opsi-form' + (posTerpilihForm===p.id ? ' aktif' : '');
+    el.innerHTML = `<span class="ikon">${p.ikon}</span>${p.nama}`;
+    el.addEventListener('click', ()=>{
+      posTerpilihForm = p.id;
+      renderPosFormGrid();
+    });
+    wrap.appendChild(el);
+  });
+}
+
+function hitungTotalHariIni(){
+  const hari = todayStr();
+  return daftarPengeluaran.filter(p=>p.tanggal===hari && p.pos===posAktif).reduce((s,p)=>s+p.jumlah,0);
+}
+
+function hitungTotalBulanIni(){
+  const now = new Date();
+  const ym = now.toISOString().slice(0,7);
+  return daftarPengeluaran.filter(p=>p.tanggal.slice(0,7)===ym && p.pos===posAktif).reduce((s,p)=>s+p.jumlah,0);
+}
+
+function hitungGabunganBulanIni(){
+  const now = new Date();
+  const ym = now.toISOString().slice(0,7);
+  return daftarPengeluaran.filter(p=>p.tanggal.slice(0,7)===ym).reduce((s,p)=>s+p.jumlah,0);
+}
+
+function renderRingkasan(){
+  document.getElementById('totalHariIni').textContent = fmtRupiah(hitungTotalHariIni());
+  document.getElementById('totalBulanIni').textContent = fmtRupiah(hitungTotalBulanIni());
+  document.getElementById('gabunganInfo').textContent =
+    `Gabungan Rumah + Kantor bulan ini: ${fmtRupiah(hitungGabunganBulanIni())}`;
+}
+
+function renderRincianKategori(){
+  const panel = document.getElementById('panelRincian');
+  const now = new Date();
+  const ym = now.toISOString().slice(0,7);
+  const bulanIni = daftarPengeluaran.filter(p=>p.tanggal.slice(0,7)===ym && p.pos===posAktif);
+
+  if(bulanIni.length===0){
+    panel.style.display = 'none';
+    return;
+  }
+  panel.style.display = 'block';
+
+  const totalPerKategori = {};
+  bulanIni.forEach(p=>{
+    totalPerKategori[p.kategori] = (totalPerKategori[p.kategori]||0) + p.jumlah;
+  });
+  const totalKeseluruhan = Object.values(totalPerKategori).reduce((a,b)=>a+b,0);
+  const urutan = Object.entries(totalPerKategori).sort((a,b)=>b[1]-a[1]);
+
+  const wrap = document.getElementById('rincianKategori');
+  wrap.innerHTML = '';
+  urutan.forEach(([katId, nilai])=>{
+    const info = kategoriInfo(katId);
+    const persen = totalKeseluruhan>0 ? Math.round((nilai/totalKeseluruhan)*100) : 0;
+    const baris = document.createElement('div');
+    baris.className = 'rincian-baris';
+    baris.innerHTML = `
+      <div class="rincian-atas">
+        <span class="nama">${info.ikon} ${info.nama}</span>
+        <span class="nilai">${fmtRupiah(nilai)}</span>
+      </div>
+      <div class="rincian-bar-bg"><div class="rincian-bar" style="width:${persen}%"></div></div>
+    `;
+    wrap.appendChild(baris);
+  });
+}
+
+function renderRiwayat(){
+  const wrap = document.getElementById('riwayat');
+  wrap.innerHTML = '';
+
+  const dataPos = daftarPengeluaran.filter(p=>p.pos===posAktif);
+  const info = posInfo(posAktif);
+
+  if(dataPos.length===0){
+    wrap.innerHTML = `
+      <div class="kosong">
+        <span class="emoji">🧾</span>
+        <p>Belum ada catatan pengeluaran untuk pos ${info.nama}.<br>Mulai catat pengeluaran pertamamu di atas ya.</p>
+      </div>`;
+    return;
+  }
+
+  const grup = {};
+  dataPos.forEach(p=>{
+    if(!grup[p.tanggal]) grup[p.tanggal] = [];
+    grup[p.tanggal].push(p);
+  });
+  const tanggalUrut = Object.keys(grup).sort((a,b)=> b.localeCompare(a));
+
+  tanggalUrut.forEach(tgl=>{
+    const items = grup[tgl].sort((a,b)=> b.id - a.id);
+    const subtotal = items.reduce((s,p)=>s+p.jumlah,0);
+
+    const grupEl = document.createElement('div');
+    grupEl.className = 'grup-tanggal';
+    grupEl.innerHTML = `
+      <div class="grup-header">
+        <span class="tgl">${fmtTanggalPanjang(tgl)}</span>
+        <span class="subtotal">${fmtRupiah(subtotal)}</span>
+      </div>
+    `;
+
+    items.forEach(p=>{
+      const info = kategoriInfo(p.kategori);
+      const baris = document.createElement('div');
+      baris.className = 'baris';
+      baris.id = 'baris-' + p.id;
+      baris.innerHTML = `
+        <div class="ikon-kat">${info.ikon}</div>
+        <div class="info">
+          <div class="kat">${info.nama}</div>
+          ${p.catatan ? `<div class="cat">${escapeHtml(p.catatan)}</div>` : ''}
+        </div>
+        <div class="jumlah">${fmtRupiah(p.jumlah)}</div>
+        <button class="btn-hapus" data-id="${p.id}" title="Hapus">🗑️</button>
+      `;
+      grupEl.appendChild(baris);
+    });
+
+    wrap.appendChild(grupEl);
+  });
+
+  wrap.querySelectorAll('.btn-hapus').forEach(btn=>{
+    btn.addEventListener('click', ()=> mintaKonfirmasiHapus(Number(btn.dataset.id)));
+  });
+}
+
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function mintaKonfirmasiHapus(id){
+  const baris = document.getElementById('baris-' + id);
+  if(!baris) return;
+  baris.innerHTML = `
+    <div class="konfirmasi-hapus">
+      <span>Hapus catatan ini?</span>
+      <button class="btn-ya">Ya, Hapus</button>
+      <button class="btn-batal">Batal</button>
+    </div>
+  `;
+  baris.querySelector('.btn-ya').addEventListener('click', async ()=>{
+    daftarPengeluaran = daftarPengeluaran.filter(p=>p.id!==id);
+    await simpanData();
+    renderSemua();
+    tampilkanToast('Catatan dihapus.');
+  });
+  baris.querySelector('.btn-batal').addEventListener('click', renderRiwayat);
+}
+
+function renderSemua(){
+  const info = posInfo(posAktif);
+  document.getElementById('judulRiwayat').textContent = `Riwayat Pengeluaran ${info.nama}`;
+  renderRingkasan();
+  renderRincianKategori();
+  renderRiwayat();
+}
+
+async function tambahPengeluaran(){
+  const jumlahInput = document.getElementById('jumlahInput');
+  const catatanInput = document.getElementById('catatanInput');
+  const tanggalInput = document.getElementById('tanggalInput');
+  const btn = document.getElementById('btnSimpan');
+
+  const jumlah = parseInt(jumlahInput.value.replace(/\D/g,''), 10);
+
+  if(!jumlah || jumlah<=0){
+    tampilkanToast('Isi jumlah pengeluaran dulu ya.');
+    jumlahInput.focus();
+    return;
+  }
+  if(!posTerpilihForm){
+    tampilkanToast('Pilih pos Rumah atau Kantor dulu ya.');
+    return;
+  }
+  if(!kategoriTerpilih){
+    tampilkanToast('Pilih kategori pengeluaran dulu ya.');
+    return;
+  }
+  if(!tanggalInput.value){
+    tampilkanToast('Isi tanggal dulu ya.');
+    return;
+  }
+
+  btn.disabled = true;
+  const entri = {
+    id: Date.now(),
+    jumlah: jumlah,
+    kategori: kategoriTerpilih,
+    pos: posTerpilihForm,
+    catatan: catatanInput.value.trim(),
+    tanggal: tanggalInput.value,
+  };
+  daftarPengeluaran.push(entri);
+  const ok = await simpanData();
+  btn.disabled = false;
+
+  if(ok){
+    jumlahInput.value = '';
+    catatanInput.value = '';
+    kategoriTerpilih = null;
+    renderKategoriGrid();
+    renderSemua();
+    tampilkanToast(`Tersimpan di pos ${posInfo(posTerpilihForm).nama}! 👍`);
+  }
+}
+
+document.getElementById('jumlahInput').addEventListener('input', (e)=>{
+  let v = e.target.value.replace(/\D/g,'');
+  e.target.value = v ? fmtAngka(Number(v)) : '';
+});
+
+document.getElementById('btnSimpan').addEventListener('click', tambahPengeluaran);
+
+async function init(){
+  document.getElementById('tanggalHariIni').textContent = fmtTanggalPanjang(todayStr());
+  document.getElementById('tanggalInput').value = todayStr();
+  renderPosSwitcher();
+  renderPosFormGrid();
+  renderKategoriGrid();
+  await muatData();
+  renderSemua();
+}
+
+init();
+</script>
+
+
+</body></html>
